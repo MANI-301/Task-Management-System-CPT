@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Task Detail</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #f7971e 0%, #ffd200 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      width: 100%;
+      max-width: 500px;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.2);
+    }
+
+    .card-header {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .card-header .icon {
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+
+    .card-header h2 {
+      color: #333;
+      font-size: 1.8rem;
+    }
+
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .detail-row:last-of-type {
+      border-bottom: none;
+    }
+
+    .detail-label {
+      color: #999;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .detail-value {
+      color: #333;
+      font-size: 1rem;
+      font-weight: 600;
+      text-align: right;
+      max-width: 60%;
+    }
+
+    .badge {
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .badge-done {
+      background: #d4edda;
+      color: #155724;
+    }
+
+    .badge-pending {
+      background: #fff3cd;
+      color: #856404;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .btn-edit {
+      flex: 1;
+      background: linear-gradient(135deg, #43cea2, #185a9d);
+      color: white;
+      padding: 13px;
+      border-radius: 10px;
+      text-decoration: none;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: transform 0.2s;
+    }
+
+    .btn-edit:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-back {
+      flex: 1;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      padding: 13px;
+      border-radius: 10px;
+      text-decoration: none;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: transform 0.2s;
+    }
+
+    .btn-back:hover {
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="card-header">
+      <div class="icon">📋</div>
+      <h2>Task Detail</h2>
+    </div>
+
+    <div class="detail-row">
+      <span class="detail-label">Title</span>
+      <span class="detail-value" th:text="${task.title}"></span>
+    </div>
+
+    <div class="detail-row">
+      <span class="detail-label">Description</span>
+      <span class="detail-value" th:text="${task.description}"></span>
+    </div>
+
+    <div class="detail-row">
+      <span class="detail-label">Status</span>
+      <span>
+        <span class="badge badge-done" th:if="${task.completed}">✅ Completed</span>
+        <span class="badge badge-pending" th:unless="${task.completed}">⏳ Pending</span>
+      </span>
+    </div>
+
+    <div class="btn-row">
+      <a th:href="@{/tasks}" class="btn-back">← Back to List</a>
+      <a th:href="@{/tasks/{id}/edit(id=${task.id})}" class="btn-edit">✏️ Edit Task</a>
+    </div>
+  </div>
+</body>
+</html>

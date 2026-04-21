@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Task Manager</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 30px 20px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    h2 {
+      text-align: center;
+      color: white;
+      font-size: 2.5rem;
+      margin-bottom: 30px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+      letter-spacing: 2px;
+    }
+
+    /* FORM CARD */
+    .form-card {
+      background: white;
+      border-radius: 16px;
+      padding: 30px;
+      margin-bottom: 30px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    }
+
+    .form-card h3 {
+      color: #764ba2;
+      margin-bottom: 20px;
+      font-size: 1.3rem;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .form-row input[type="text"] {
+      flex: 1;
+      min-width: 150px;
+      padding: 12px 16px;
+      border: 2px solid #e0e0e0;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      transition: border 0.3s;
+      outline: none;
+    }
+
+    .form-row input[type="text"]:focus {
+      border-color: #764ba2;
+    }
+
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #555;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .checkbox-label input {
+      width: 18px;
+      height: 18px;
+      accent-color: #764ba2;
+      cursor: pointer;
+    }
+
+    .btn-add {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-add:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(118,75,162,0.4);
+    }
+
+    /* TABLE CARD */
+    .table-card {
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    thead {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+    }
+
+    thead th {
+      padding: 16px 20px;
+      text-align: left;
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid #f0f0f0;
+      transition: background 0.2s;
+    }
+
+    tbody tr:hover {
+      background: #f8f4ff;
+    }
+
+    tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    tbody td {
+      padding: 14px 20px;
+      color: #444;
+      font-size: 0.95rem;
+    }
+
+    .sno {
+      font-weight: 700;
+      color: #764ba2;
+    }
+
+    /* STATUS BADGE */
+    .badge {
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .badge-done {
+      background: #d4edda;
+      color: #155724;
+    }
+
+    .badge-pending {
+      background: #fff3cd;
+      color: #856404;
+    }
+
+    /* ACTION BUTTONS */
+    .btn-edit {
+      background: linear-gradient(135deg, #43cea2, #185a9d);
+      color: white;
+      padding: 7px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: inline-block;
+    }
+
+    .btn-edit:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(67,206,162,0.4);
+    }
+
+    .btn-delete {
+      background: linear-gradient(135deg, #f093fb, #f5576c);
+      color: white;
+      border: none;
+      padding: 7px 16px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-left: 6px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-delete:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(245,87,108,0.4);
+    }
+
+    .btn-view {
+      background: linear-gradient(135deg, #f7971e, #ffd200);
+      color: #333;
+      padding: 7px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-right: 6px;
+      transition: transform 0.2s;
+      display: inline-block;
+    }
+
+    .btn-view:hover {
+      transform: translateY(-1px);
+    }
+
+    .empty-msg {
+      text-align: center;
+      padding: 40px;
+      color: #aaa;
+      font-size: 1.1rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>📝 Task Manager</h2>
+
+    <!-- Add Task Form -->
+    <div class="form-card">
+      <h3>➕ Add New Task</h3>
+      <form th:action="@{/tasks}" th:object="${newTask}" method="post">
+        <div class="form-row">
+          <input type="text" th:field="*{title}" placeholder="Task Title" required />
+          <input type="text" th:field="*{description}" placeholder="Description" />
+          <label class="checkbox-label">
+            <input type="checkbox" th:field="*{completed}" /> Completed
+          </label>
+          <button type="submit" class="btn-add">Add Task</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Task Table -->
+    <div class="table-card">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:if="${#lists.isEmpty(tasks)}">
+            <td colspan="5" class="empty-msg">No tasks yet. Add one above! 🎉</td>
+          </tr>
+          <tr th:each="task, iterStat : ${tasks}">
+            <td class="sno" th:text="${iterStat.count}"></td>
+            <td th:text="${task.title}"></td>
+            <td th:text="${task.description}"></td>
+            <td>
+              <span class="badge badge-done" th:if="${task.completed}">✅ Done</span>
+              <span class="badge badge-pending" th:unless="${task.completed}">⏳ Pending</span>
+            </td>
+            <td>
+              <a th:href="@{/tasks/{id}(id=${task.id})}" class="btn-view">👁 View</a>
+              <a th:href="@{/tasks/{id}/edit(id=${task.id})}" class="btn-edit">✏️ Edit</a>
+              <form th:action="@{/tasks/{id}/delete(id=${task.id})}" method="post" style="display:inline;">
+                <button type="submit" class="btn-delete"
+                        onclick="return confirm('Delete this task?')">🗑 Delete</button>
+              </form>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</body>
+</html>
